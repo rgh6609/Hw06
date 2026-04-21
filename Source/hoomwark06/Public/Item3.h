@@ -1,0 +1,38 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Item3.generated.h"
+
+UCLASS()
+class HOOMWARK06_API AItem3 : public AActor
+{
+	GENERATED_BODY()
+	
+public:	
+	// Sets default values for this actor's properties
+	AItem3();
+
+protected:
+	
+	UPROPERTY(VisibleAnyWhere, BlueprintReadOnly, Category = "Item|Components")
+	USceneComponent* SceneRoot;
+	UPROPERTY(EditAnyWhere, BlueprintReadOnly, Category = "Item|Components")
+	UStaticMeshComponent* StaticMeshComp;
+
+
+	virtual void BeginPlay() override;
+
+	virtual void Tick(float DeltaTime) override;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Item|Properties")
+	float MoveSpeed;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Item|Properties")
+	float RotationSpeed;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Item|Properties")
+	float MaxRange;
+
+	FVector StartLocation;
+};
